@@ -32,6 +32,6 @@
 ## Notes
 
 - Validation reviewed the stakeholder requirements, the active resolved specification template, and the project constitution.
-- Offline training use, local-filesystem storage, existing role/resource permissions, and fail-closed local malware scanning are retained as explicit product constraints or assumptions; framework, API, database, and storage-layout design details were omitted.
-- Clarifications resolve Team Lead edit/delete boundaries, document-level sharing beyond project membership, read-only Administrator access, and preview activity logging. The three-action upload goal remains an explicit acceptance boundary.
+- The document feature's cloud dependency, asynchronous scan lifecycle, replacement behavior, existing role/resource permissions, and administrator-managed trusted team membership are explicit; Azure-specific service and deployment choices are detailed in the plan.
+- Clarifications resolve Team Lead edit/delete boundaries, document-level sharing beyond project membership, read-only Administrator access, preview activity logging, trusted team membership, and asynchronous scan processing. The three-action upload goal remains an explicit acceptance boundary.
 - No clarification markers remain.

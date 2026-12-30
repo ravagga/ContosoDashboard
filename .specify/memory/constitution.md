@@ -5,8 +5,8 @@
 ### I. Training Purpose
 ContosoDashboard is an educational training application, not production software. Changes must preserve that context, avoid implying production readiness, and keep training-specific limitations explicit where relevant.
 
-### II. Offline-First Operation
-The application must remain usable for local training without requiring cloud accounts or external services. Cloud integrations or other external dependencies require explicit feature scope and must not silently become prerequisites for the local experience.
+### II. Explicit Infrastructure Dependencies
+Preserve an offline-capable local development path for training workflows by default. A feature may require cloud services only when that dependency is explicit in its approved specification; document the required services, data flow, failure behavior, and local development path. The document-management feature is an approved cloud-dependent hosted feature with local service emulation for development.
 
 ### III. Defense in Depth
 Changes to authentication, authorization, or data access must preserve least privilege and resource-level isolation across applicable UI, middleware, and service boundaries. Mock authentication is for training only and must not be presented as production-ready.
@@ -19,7 +19,7 @@ Run the smallest relevant build, test, or validation checks for a change and rep
 
 ## Technical and Product Constraints
 
-- Preserve the local-first training experience and avoid introducing required external services without explicit scope.
+- Preserve local-first behavior for existing features; the document-management feature explicitly requires cloud storage, asynchronous scan processing, and shared metadata services.
 - Follow the existing .NET, Blazor Server, and Entity Framework Core architecture unless a change explicitly calls for revising it.
 - Treat the mock authentication system and other training shortcuts as unsuitable for production; do not make production-readiness claims without implementing and validating the necessary controls.
 
@@ -33,4 +33,4 @@ Run the smallest relevant build, test, or validation checks for a change and rep
 
 This constitution guides feature specifications, implementation plans, code changes, and reviews. If a proposal conflicts with a principle, resolve the conflict explicitly in the proposal rather than silently bypassing the principle. Amendments must state their rationale, be reviewed by a repository maintainer, and update any directly affected guidance. No named approval role or additional ratification process is assumed beyond maintainer review.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-30 | **Last Amended**: 2026-12-30
+**Version**: 2.0.0 | **Ratified**: 2026-12-30 | **Last Amended**: 2026-12-30
