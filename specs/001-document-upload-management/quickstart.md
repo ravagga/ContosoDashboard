@@ -20,6 +20,8 @@ dotnet restore .\ContosoDashboard\ContosoDashboard.csproj
 dotnet build .\ContosoDashboard\ContosoDashboard.csproj
 dotnet restore .\DocumentScan.Functions\DocumentScan.Functions.csproj
 dotnet build .\DocumentScan.Functions\DocumentScan.Functions.csproj
+dotnet test .\tests\ContosoDashboard.Tests\ContosoDashboard.Tests.csproj
+dotnet test .\tests\DocumentScan.Functions.Tests\DocumentScan.Functions.Tests.csproj
 ```
 
 Start Azurite in a separate terminal. In another terminal, start the Function host:
