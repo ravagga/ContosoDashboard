@@ -1,50 +1,36 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# ContosoDashboard Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Training Purpose
+ContosoDashboard is an educational training application, not production software. Changes must preserve that context, avoid implying production readiness, and keep training-specific limitations explicit where relevant.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Offline-First Operation
+The application must remain usable for local training without requiring cloud accounts or external services. Cloud integrations or other external dependencies require explicit feature scope and must not silently become prerequisites for the local experience.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Defense in Depth
+Changes to authentication, authorization, or data access must preserve least privilege and resource-level isolation across applicable UI, middleware, and service boundaries. Mock authentication is for training only and must not be presented as production-ready.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Simplicity and Separation of Concerns
+Prefer the simplest maintainable solution that fits the existing architecture. Keep UI, business services, and persistence responsibilities appropriately separated; avoid speculative abstractions and unrelated scope.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Verified Changes
+Run the smallest relevant build, test, or validation checks for a change and report failures or unavailable checks accurately. Add or update focused tests for behavior introduced or corrected when a suitable test structure exists. Update directly related documentation when behavior or setup changes.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technical and Product Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Preserve the local-first training experience and avoid introducing required external services without explicit scope.
+- Follow the existing .NET, Blazor Server, and Entity Framework Core architecture unless a change explicitly calls for revising it.
+- Treat the mock authentication system and other training shortcuts as unsuitable for production; do not make production-readiness claims without implementing and validating the necessary controls.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Keep changes focused on the requested behavior and preserve existing behavior outside that scope.
+- Validate affected behavior with the relevant available checks; do not claim a check passed if it was not run.
+- When a change affects setup, user-visible behavior, security boundaries, or documented limitations, update the relevant documentation.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution guides feature specifications, implementation plans, code changes, and reviews. If a proposal conflicts with a principle, resolve the conflict explicitly in the proposal rather than silently bypassing the principle. Amendments must state their rationale, be reviewed by a repository maintainer, and update any directly affected guidance. No named approval role or additional ratification process is assumed beyond maintainer review.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-12-30 | **Last Amended**: 2026-12-30
