@@ -32,5 +32,6 @@
 ## Notes
 
 - Validation reviewed the stakeholder requirements, the active resolved specification template, and the project constitution.
-- Offline training use, local-filesystem storage, existing role/resource permissions, and malware scanning are retained as explicit product constraints or assumptions; framework, API, database, and storage-layout design details were omitted.
-- No clarification markers remain. Team Lead management semantics and the three-action upload goal are stated as explicit assumptions/acceptance boundaries.
+- Offline training use, local-filesystem storage, existing role/resource permissions, and fail-closed local malware scanning are retained as explicit product constraints or assumptions; framework, API, database, and storage-layout design details were omitted.
+- Clarifications resolve Team Lead edit/delete boundaries, document-level sharing beyond project membership, read-only Administrator access, and preview activity logging. The three-action upload goal remains an explicit acceptance boundary.
+- No clarification markers remain.

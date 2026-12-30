@@ -24,7 +24,7 @@ An employee uploads one or more work documents, supplies the required title and 
 2. **Given** a user is uploading a document, **When** they omit its title or category, **Then** the upload is not completed and the missing required information is identified.
 3. **Given** a user selects an unsupported file or a file larger than 25 MB, **When** they submit it, **Then** the file is rejected with a clear explanation and is not made available as a document.
 4. **Given** an upload is in progress, **When** the upload succeeds or fails, **Then** the user receives a corresponding result and can safely retry a failed upload.
-5. **Given** a supported file is submitted, **When** its malware scan detects a threat or cannot establish a safe result, **Then** the file remains unavailable and the user is told the upload could not be completed safely.
+5. **Given** a supported file is submitted, **When** a locally available malware scan detects a threat, cannot establish a safe result, or is unavailable, **Then** the file remains unavailable and the user is told the upload could not be completed safely.
 6. **Given** a user starts an upload with valid metadata and a permitted file, **When** they complete the primary upload flow, **Then** no more than three primary actions are required, excluding metadata entry.
 7. **Given** an upload succeeds, **When** the document is shown in the user's collection, **Then** its upload date and time, uploader, file size, and file type are recorded and shown as applicable.
 8. **Given** a file is no larger than 25 MB and the connection is typical, **When** an employee uploads it, **Then** the upload completes within 30 seconds.
@@ -60,10 +60,10 @@ Document owners update document details or replace a file, confirm permanent del
 1. **Given** a user owns a document, **When** they edit its title, description, category, or tags, **Then** the updated metadata is shown to users who can access that document.
 2. **Given** a user owns a document, **When** they replace its file with an allowed file, **Then** the document remains available with the replacement file and its existing associations.
 3. **Given** a user is authorized to remove a document, **When** they confirm deletion, **Then** the document and its file are permanently removed and it no longer appears in lists or search.
-4. **Given** a document owner shares a document with a user or team, **When** sharing completes, **Then** intended recipients receive an in-app notification and can find the document under “Shared with Me.”
-5. **Given** a user is not the owner, project manager for the associated project, or administrator, **When** they attempt an owner-only management action, **Then** the action is denied and document data remains unchanged.
-6. **Given** a Team Lead manages a team, **When** they view or manage a team member's document, **Then** the action is allowed only within the Team Lead's applicable team and project access.
-7. **Given** an Administrator reviews documents for audit or compliance, **When** they access document collections, **Then** they can access all documents.
+4. **Given** a document owner shares a document with a user or team, including a recipient who is not a member of its associated project, **When** sharing completes, **Then** intended recipients receive an in-app notification and can find the document under “Shared with Me” without gaining access to the project or its other documents.
+5. **Given** a user is not the owner or an authorized Project Manager or Team Lead, **When** they attempt a management action, **Then** the action is denied and document data remains unchanged.
+6. **Given** a Team Lead manages a team, **When** they view, edit metadata, or delete a team member's document within applicable team and project boundaries, **Then** the action is allowed; file replacement and sharing remain restricted to the document owner.
+7. **Given** an Administrator reviews documents for audit or compliance, **When** they access document collections, **Then** they can read, preview, and download all documents but cannot edit, replace, share, or delete them.
 
 ### User Story 4 - Use project, task, and dashboard document entry points (Priority: P2)
 
@@ -87,17 +87,17 @@ An administrator reviews document activity and generates reports about document 
 
 **Why this priority**: Activity visibility supports the stated audit and compliance needs and depends on document activity being recorded consistently.
 
-**Independent Test**: Perform uploads, downloads, deletions, and shares, then confirm that the administrator's activity records and reports reflect those actions.
+**Independent Test**: Perform uploads, downloads, previews, deletions, and shares, then confirm that the administrator's activity records and reports reflect those actions.
 
 **Acceptance Scenarios**:
 
-1. **Given** a document-related action occurs, **When** it is completed, **Then** the activity record identifies the action and its relevant document and user.
-2. **Given** an administrator requests a document activity report, **When** the report is generated, **Then** it includes summaries of document types, active uploaders, and document access patterns.
+1. **Given** a document is uploaded, downloaded, previewed, deleted, or shared, **When** the action occurs, **Then** the activity record identifies the action, its relevant document and user, and when it occurred.
+2. **Given** an administrator requests a document activity report, **When** the report is generated, **Then** it includes summaries of document types, active uploaders, and document access patterns based on downloads and previews.
 3. **Given** a non-administrator requests administrator reporting, **When** they attempt to view or generate a report, **Then** access is denied.
 
 ### Edge Cases
 
-- If malware scanning detects a threat or cannot establish a safe result, the document must not become available, and the uploader must be told the upload could not be completed safely.
+- If malware scanning detects a threat, cannot establish a safe result, or is unavailable locally, the document must not become available, and the uploader must be told the upload could not be completed safely.
 - If an upload is interrupted or storage fails, no incomplete document may be presented as available; the user receives a failure result and may retry.
 - If a document is removed or access is revoked while a user is viewing a list or search result, subsequent preview and download attempts must recheck authorization and deny access as appropriate.
 - If a user supplies a project or task association they are not authorized to use, the association and upload must be rejected without exposing the project's documents.
@@ -116,20 +116,20 @@ An administrator reviews document activity and generates reports about document 
 - **FR-004**: The system MUST require a document title and a category selected from Project Documents, Team Resources, Personal Files, Reports, Presentations, or Other. A description, project association, and user-defined tags MUST be optional.
 - **FR-005**: The system MUST show upload progress and a clear success or failure result for each submitted file.
 - **FR-006**: The system MUST record each document's upload date and time, uploader, file size, and file type in addition to its user-provided metadata.
-- **FR-007**: The system MUST scan uploaded files for viruses and malware before making them available. A file that fails scanning or has no safe scan result MUST remain unavailable.
+- **FR-007**: The system MUST use a locally available scanner to scan uploaded files for viruses and malware before making them available. A file MUST remain unavailable if the scan detects a threat, fails, has no safe result, or cannot run because the scanner is unavailable.
 - **FR-008**: The system MUST provide a user's own uploaded documents in a collection that displays title, category, upload date, file size, and associated project.
 - **FR-009**: The system MUST allow document lists to be sorted by title, upload date, category, and file size, and filtered by category, project, and date range.
 - **FR-010**: The system MUST allow users to search accessible documents by title, description, tags, uploader name, and associated project, and MUST exclude documents the searching user is not authorized to access.
 - **FR-011**: The system MUST allow project team members to view and download project documents and MUST allow Project Managers to upload documents to projects they manage.
 - **FR-012**: The system MUST allow users to download documents they are authorized to access and preview PDF and image documents in the browser.
 - **FR-013**: The system MUST allow document owners to edit title, description, category, and tags, and replace the associated file with an allowed file.
-- **FR-014**: The system MUST allow owners to delete their documents, Project Managers to delete documents associated with their projects, and Administrators to access all documents for audit and compliance. Permanent deletion MUST require confirmation.
-- **FR-015**: The system MUST allow document owners to share documents with selected users or teams, notify recipients in-app, and provide recipients a “Shared with Me” collection.
-- **FR-016**: The system MUST enforce existing role and resource-level permissions for employees, Team Leads, Project Managers, and Administrators across document listing, search, preview, download, editing, sharing, and deletion. Team Leads MUST be able to view and manage documents uploaded by their team members within applicable access boundaries.
+- **FR-014**: The system MUST allow owners to delete their documents and Project Managers to delete documents associated with their projects. Administrators MUST have read-only access to all documents for audit and compliance. Permanent deletion MUST require confirmation.
+- **FR-015**: The system MUST allow document owners to share documents with selected users or teams, notify recipients in-app, and provide recipients a “Shared with Me” collection. An explicit share MUST grant access to that document even when the recipient is not a member of its project, but MUST NOT grant access to the project or its other documents.
+- **FR-016**: The system MUST enforce existing role and resource-level permissions for employees, Team Leads, Project Managers, and Administrators across document listing, search, preview, download, editing, sharing, and deletion. Team Leads MUST be able to view, edit metadata, and delete team members' documents only within applicable team and project boundaries; file replacement and sharing MUST remain restricted to owners. Administrators MUST NOT edit, replace, share, or delete documents.
 - **FR-017**: The system MUST show task-related documents to authorized users and allow a document to be uploaded from a task with automatic association to that task's project.
 - **FR-018**: The dashboard MUST show the current user's five most recently uploaded documents and include a document count in its summary cards.
 - **FR-019**: The system MUST notify relevant project members when a new document is added to one of their projects.
-- **FR-020**: The system MUST record uploads, downloads, deletions, and sharing actions for review by Administrators.
+- **FR-020**: The system MUST record uploads, downloads, previews, deletions, and sharing actions, including the action, relevant document, user, and time, for review by Administrators.
 - **FR-021**: The system MUST provide Administrators reports on the most uploaded document types, most active uploaders, and document access patterns.
 - **FR-022**: The training release MUST store uploaded files in the local filesystem, and core document upload, browsing, search, and download MUST remain usable without requiring cloud services.
 - **FR-023**: The system MUST complete uploads of files up to 25 MB within 30 seconds under typical network conditions, load document lists of up to 500 items within 2 seconds, return search results within 2 seconds, and load previews within 3 seconds.
@@ -140,7 +140,7 @@ An administrator reviews document activity and generates reports about document 
 - **Document**: A work-related file and its title, description, category, tags, uploader, upload time, size, type, and optional project or task association.
 - **Document Share**: A document's access grant to an individual user or team, including the intended recipient and sharing status.
 - **Project and Task Association**: The link between a document and the project or task with which it is related.
-- **Document Activity**: A record of a document upload, download, deletion, or share action and the user and document involved.
+- **Document Activity**: A record of a document upload, download, preview, deletion, or share action and the user, document, and time involved.
 - **Category and Tag**: The selected classification and optional user-defined search labels for a document.
 
 ## Success Criteria *(mandatory)*
@@ -159,11 +159,13 @@ An administrator reviews document activity and generates reports about document 
 
 - The existing dashboard identity, role, project membership, team, and task information remains the source of authorization and document context.
 - Employees can access the document feature; actions and document visibility remain limited by their existing role and resource-level permissions.
-- “Manage” for Team Leads means metadata management and deletion only for team members' documents where the Team Lead has applicable access; it does not grant access beyond team or project boundaries.
+- Team Leads may edit metadata and delete team members' documents only within applicable team and project boundaries; file replacement and sharing remain restricted to owners.
+- An explicit document share grants document-level access beyond project membership when needed, but does not grant access to the associated project or its other documents.
+- Administrators' access to all documents is read-only for audit and compliance; they may read, preview, and download but not modify, share, or delete documents.
 - Documents without a project association are personal to their uploader unless the uploader explicitly shares them or an Administrator accesses them for audit and compliance.
 - “Shared with Me” includes documents shared directly with the recipient or with a team to which the recipient belongs.
 - In-app notifications are available in the training application; document-management core use does not depend on internet connectivity or a cloud service.
-- The training release keeps uploaded files on the local filesystem, has local storage available, and can provide malware scanning before documents become accessible.
+- The training release keeps uploaded files on the local filesystem and provides a locally available malware scanner; uploads fail closed when scanning is unavailable or cannot establish a safe result.
 - The typical-network performance target applies to the stated 25 MB upload and list/search/preview limits in the training environment.
 - “Three primary user actions” refers to entering the upload flow, selecting/submitting the file, and confirming or completing upload; metadata entry is excluded from that count.
 - Cloud deployment, including future migration to a cloud storage provider, is not part of this release.
